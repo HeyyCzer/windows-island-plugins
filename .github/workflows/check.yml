@@ -1,0 +1,27 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The CLI ships with the app's SDK.
+      - uses: actions/checkout@v4
+        with:
+          repository: HeyyCzer/windows-island
+          path: .app
+          sparse-checkout: packages/plugin-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate plugins
+        run: for dir in plugins/*/; do node .app/packages/plugin-sdk/cli.mjs validate "$dir"; done
+      # Packages are built and uploaded by the release workflow; here we only
+      # make sure they build.
+      - name: Packages build
+        run: node .app/packages/plugin-sdk/cli.mjs index .

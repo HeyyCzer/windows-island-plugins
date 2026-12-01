@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag (e.g. 2026.12.01) to publish: the packages go to a GitHub release
+# for that tag, then island-plugins.json on main is pointed at them.
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The CLI ships with the app's SDK.
+      - uses: actions/checkout@v4
+        with:
+          repository: HeyyCzer/windows-island
+          path: .app
+          sparse-checkout: packages/plugin-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate plugins
+        run: for dir in plugins/*/; do node .app/packages/plugin-sdk/cli.mjs validate "$dir"; done
+      - name: Build packages and index
+        run: node .app/packages/plugin-sdk/cli.mjs index . --base-url "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}"
+      # The release must exist before main points at it, or installs 404.
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" packages/*.zip --title "${{ github.ref_name }}" --generate-notes
+      - name: Publish index on main
+        run: |
+          cp island-plugins.json "$RUNNER_TEMP/island-plugins.json"
+          git checkout -- island-plugins.json
+          git fetch --depth 1 origin main
+          git checkout -B main origin/main
+          cp "$RUNNER_TEMP/island-plugins.json" island-plugins.json
+          if git diff --quiet -- island-plugins.json; then echo "Index unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish ${{ github.ref_name }}" -- island-plugins.json
+          git push origin main
