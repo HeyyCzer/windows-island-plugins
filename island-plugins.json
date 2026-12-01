@@ -1,0 +1,33 @@
+{
+	"schema": 1,
+	"name": {
+		"en": "Official plugins",
+		"pt-BR": "Plugins oficiais"
+	},
+	"plugins": [
+		{
+			"id": "spotify-autoplay",
+			"version": "1.0.0",
+			"sdk": "1.1",
+			"name": {
+				"en": "Spotify autoplay",
+				"pt-BR": "Spotify autoplay"
+			},
+			"description": {
+				"en": "Opens Spotify when the island starts with Windows and plays where you left off.",
+				"pt-BR": "Abre o Spotify quando a ilha inicia com o Windows e continua de onde você parou."
+			},
+			"author": "Island for Windows",
+			"homepage": "https://github.com/HeyyCzer/windows-island-plugins",
+			"icon": "plugins/spotify-autoplay/icon.svg",
+			"permissions": [
+				"launch:$APPDATA/Spotify/Spotify.exe",
+				"launch:spotify:",
+				"media:control",
+				"provider:music"
+			],
+			"package": "https://github.com/HeyyCzer/windows-island-plugins/releases/download/2026.12.01/spotify-autoplay-1.0.0.zip",
+			"sha256": "be418a7911eedb113b9b93501e8b8772afd74b5cba2205a304b67888164758d3"
+		}
+	]
+}

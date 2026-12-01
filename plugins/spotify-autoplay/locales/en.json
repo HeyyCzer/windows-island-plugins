@@ -1,0 +1,20 @@
+{
+	"meta": {
+		"name": "Spotify autoplay",
+		"description": "Opens Spotify when the island starts with Windows and plays where you left off."
+	},
+	"settings": {
+		"launch": {
+			"label": "Open Spotify",
+			"desc": "Start Spotify if it isn't running yet. Off: wait for Spotify to start on its own (its \"Open Spotify automatically\" option)."
+		},
+		"quiet": {
+			"label": "Start minimized",
+			"desc": "Keep Spotify's window out of the way. The Microsoft Store version always opens normally."
+		},
+		"onlyIfSilent": {
+			"label": "Don't interrupt other media",
+			"desc": "Skip autoplay when something else is already playing."
+		}
+	}
+}

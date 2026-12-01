@@ -1,0 +1,36 @@
+{
+	"$schema": "https://raw.githubusercontent.com/HeyyCzer/windows-island/main/packages/plugin-sdk/plugin.schema.json",
+	"id": "spotify-autoplay",
+	"version": "1.0.0",
+	"sdk": "1.1",
+	"name": "meta.name",
+	"description": "meta.description",
+	"author": "Island for Windows",
+	"homepage": "https://github.com/HeyyCzer/windows-island-plugins",
+	"icon": "icon.svg",
+	"background": "background.js",
+	"settings": [
+		{
+			"key": "launch",
+			"type": "boolean",
+			"label": "settings.launch.label",
+			"description": "settings.launch.desc",
+			"default": true
+		},
+		{
+			"key": "quiet",
+			"type": "boolean",
+			"label": "settings.quiet.label",
+			"description": "settings.quiet.desc",
+			"default": true
+		},
+		{
+			"key": "only-if-silent",
+			"type": "boolean",
+			"label": "settings.onlyIfSilent.label",
+			"description": "settings.onlyIfSilent.desc",
+			"default": true
+		}
+	],
+	"permissions": ["launch:$APPDATA/Spotify/Spotify.exe", "launch:spotify:", "media:control", "provider:music"]
+}
