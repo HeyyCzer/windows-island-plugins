@@ -27,9 +27,10 @@ In the app: Settings → Plugins → Developer mode → pick a `plugin.json`.
 ## Releasing
 
 1. Bump `version` in the plugin's `plugin.json` (never reuse a version for different files).
-2. Commit it to `main`, then push a tag:
+2. Commit it to `main`, then release:
    ```sh
-   git tag 2026.12.01 && git push origin 2026.12.01
+   bun release            # tags main with today's date (2026.12.01, 2026.12.01.2, …) and pushes main and the tag
+   bun release --dry-run  # only shows the tag
    ```
 3. The [release workflow](.github/workflows/release.yml) builds every plugin, uploads the zips to a GitHub release for that tag, and commits `island-plugins.json` (pointing at that release) to `main`. The marketplace reads the index from `main`.
 

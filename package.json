@@ -1,0 +1,8 @@
+{
+	"name": "windows-island-plugins",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"release": "bun scripts/release.ts"
+	}
+}
