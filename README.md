@@ -12,11 +12,21 @@ Settings → Plugins → Sources → add `HeyyCzer/windows-island-plugins`. Ever
 
 ## Developing
 
-Plugins are written against the SDK in the app's repository: read [`docs/plugins/`](https://github.com/HeyyCzer/windows-island/tree/main/docs/plugins) first. With both repositories side by side:
+Plugins are written against the SDK in the app's repository: read [`docs/plugins/`](https://github.com/HeyyCzer/windows-island/tree/main/docs/plugins) first.
+
+A plugin's files (`plugin.json`, icon, locales, panels) live in `plugins/<id>/`. Its WebAssembly backend, if it has one, is a Rust crate in `backends/<id>/` (crate name = plugin id) built against [`wit/plugin.wit`](wit/plugin.wit), a copy of the app's `src-tauri/wit/plugin.wit`. The build copies it to `plugins/<id>/backend.wasm`, which is never committed. Install Rust with [rustup](https://rustup.rs): [`rust-toolchain.toml`](rust-toolchain.toml) pins the toolchain and the `wasm32-wasip2` target.
+
+With both repositories side by side:
 
 ```sh
+# build every backend into its plugin's folder (run before validating)
+bun backends
+
 # check one plugin
 node ../windows-dynamic-island/packages/plugin-sdk/cli.mjs validate plugins/spotify-autoplay
+
+# play a backend in a stand-in for the app's runtime, with fake host APIs
+cargo run --release -p runner -- plugins/spotify-autoplay/backend.wasm
 
 # load them in the app's browser preview, next to the examples
 cd ../windows-dynamic-island && ISLAND_PLUGIN_SOURCES=../windows-island-plugins bun run dev
@@ -32,6 +42,6 @@ In the app: Settings → Plugins → Developer mode → pick a `plugin.json`.
    bun release            # tags main with today's date (2026.12.01, 2026.12.01.2, …) and pushes main and the tag
    bun release --dry-run  # only shows the tag
    ```
-3. The [release workflow](.github/workflows/release.yml) builds every plugin, uploads the zips to a GitHub release for that tag, and commits `island-plugins.json` (pointing at that release) to `main`. The marketplace reads the index from `main`.
+3. The [release workflow](.github/workflows/release.yml) builds the backends and every plugin, uploads the zips to a GitHub release for that tag, and commits `island-plugins.json` (pointing at that release) to `main`. The marketplace reads the index from `main`.
 
 Packages are never committed: `packages/` is build output.

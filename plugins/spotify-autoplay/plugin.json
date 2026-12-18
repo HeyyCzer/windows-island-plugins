@@ -1,14 +1,14 @@
 {
 	"$schema": "https://raw.githubusercontent.com/HeyyCzer/windows-island/main/packages/plugin-sdk/plugin.schema.json",
 	"id": "spotify-autoplay",
-	"version": "1.0.0",
-	"sdk": "1.1",
+	"version": "2.0.0",
+	"sdk": "1.2",
 	"name": "meta.name",
 	"description": "meta.description",
 	"author": "Island for Windows",
 	"homepage": "https://github.com/HeyyCzer/windows-island-plugins",
 	"icon": "icon.svg",
-	"background": "background.js",
+	"backend": "backend.wasm",
 	"settings": [
 		{
 			"key": "launch",

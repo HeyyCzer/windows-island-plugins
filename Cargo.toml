@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["runner", "spotify-autoplay"]
+members = ["backends/*", "tools/runner"]
 
 # Same as the app's release profile.
 [profile.release]

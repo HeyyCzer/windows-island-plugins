@@ -6,7 +6,7 @@
 //! subscription are on, and the host drops it once `finish` turns both off.
 
 // The `island-plugin` crate would hide this line.
-wit_bindgen::generate!({ path: "../wit", world: "backend" });
+wit_bindgen::generate!({ path: "../../wit", world: "backend" });
 
 use std::cell::Cell;
 

@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Plugin backends are Rust crates in backends/, built to WebAssembly.
+      # rustup (on the runner) installs the toolchain from rust-toolchain.toml.
+      - name: Build backends
+        run: node scripts/build-backends.mjs
       - name: Validate plugins
         run: for dir in plugins/*/; do node .app/packages/plugin-sdk/cli.mjs validate "$dir"; done
       # Packages are built and uploaded by the release workflow; here we only

@@ -3,6 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"backends": "node scripts/build-backends.mjs",
 		"release": "bun scripts/release.ts"
 	}
 }
