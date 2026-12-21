@@ -4,6 +4,14 @@
 	"type": "module",
 	"scripts": {
 		"backends": "node scripts/build-backends.mjs",
-		"release": "bun scripts/release.ts"
+		"release": "bun scripts/release.ts",
+		"typecheck": "bun check"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"@types/node": "^26.6.12"
+	},
+	"peerDependencies": {
+		"typescript": "^7"
 	}
 }
