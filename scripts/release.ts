@@ -43,11 +43,15 @@ if (dryRun) {
 }
 
 git("tag", tag, head);
-try {
-	git("push", "--atomic", "origin", "main", tag);
-} catch (error) {
+console.log(`pushing main and ${tag}…`);
+// The push talks to the terminal directly, so its progress, errors and any
+// credential prompt show up instead of the run looking hung.
+const push = Bun.spawnSync(["git", "push", "--progress", "--atomic", "origin", "main", tag], {
+	stdio: ["inherit", "inherit", "inherit"],
+});
+if (push.exitCode !== 0) {
 	git("tag", "--delete", tag);
-	fail(`${(error as Error).message}\n  removed the local tag ${tag}`);
+	fail(`git push failed (exit ${push.exitCode})\n  removed the local tag ${tag}`);
 }
 
 const repo = git("remote", "get-url", "origin").replace(/\.git$/, "");
