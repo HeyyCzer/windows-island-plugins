@@ -42,7 +42,9 @@ if (dryRun) {
 	process.exit(0);
 }
 
-git("tag", tag, head);
+// -m keeps git from opening an editor for the message when tag.gpgSign (or
+// tag.forceSignAnnotated) turns this into an annotated tag.
+git("tag", "-m", tag, tag, head);
 console.log(`pushing main and ${tag}…`);
 // The push talks to the terminal directly, so its progress, errors and any
 // credential prompt show up instead of the run looking hung.
