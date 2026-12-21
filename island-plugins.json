@@ -7,8 +7,8 @@
 	"plugins": [
 		{
 			"id": "spotify-autoplay",
-			"version": "1.0.0",
-			"sdk": "1.1",
+			"version": "2.0.0",
+			"sdk": "1.2",
 			"name": {
 				"en": "Spotify autoplay",
 				"pt-BR": "Spotify autoplay"
@@ -26,8 +26,8 @@
 				"media:control",
 				"provider:music"
 			],
-			"package": "https://github.com/HeyyCzer/windows-island-plugins/releases/download/2026.12.01/spotify-autoplay-1.0.0.zip",
-			"sha256": "be418a7911eedb113b9b93501e8b8772afd74b5cba2205a304b67888164758d3"
+			"package": "https://github.com/HeyyCzer/windows-island-plugins/releases/download/2026.12.21/spotify-autoplay-2.0.0.zip",
+			"sha256": "cb93cd49ee07b542e30eb22dfb4eb4c3d19bbfa7336bdf777481035fb0e38514"
 		}
 	]
 }
